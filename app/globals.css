@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
+/* ── V2 Design Tokens ─────────────────────────────────────────────────────── */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg:    #09090b;
+  --bg2:   #111113;
+  --bg3:   #18181b;
+  --bg4:   #1e1e22;
+
+  --border:  rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.12);
+
+  --text:  #f4f4f5;
+  --text2: #a1a1aa;
+  --text3: #71717a;
+
+  --accent:     #e4f87f;
+  --accent2:    #c8e44a;
+  --accent-dim: rgba(228,248,127,0.12);
+  --accent-dim2:rgba(228,248,127,0.06);
+
+  --red:        #f97171;
+  --red-dim:    rgba(249,113,113,0.12);
+  --blue:       #60a5fa;
+  --blue-dim:   rgba(96,165,250,0.12);
+  --purple:     #a78bfa;
+  --purple-dim: rgba(167,139,250,0.12);
+  --orange:     #fb923c;
+  --orange-dim: rgba(251,146,60,0.12);
+  --teal:       #2dd4bf;
+  --teal-dim:   rgba(45,212,191,0.12);
 }
 
+/* ── Tailwind theme bridge ────────────────────────────────────────────────── */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg:      var(--bg);
+  --color-bg2:     var(--bg2);
+  --color-bg3:     var(--bg3);
+  --color-bg4:     var(--bg4);
+  --color-accent:  var(--accent);
+  --color-text:    var(--text);
+  --color-text2:   var(--text2);
+  --color-text3:   var(--text3);
+  --font-sans:     var(--font-manrope), Manrope, sans-serif;
+  --font-serif:    var(--font-dm-serif), 'DM Serif Display', Georgia, serif;
+  --font-mono:     var(--font-dm-mono), 'DM Mono', monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
+/* ── Base styles ──────────────────────────────────────────────────────────── */
+*,*::before,*::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* ── Scrollbar ────────────────────────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
+
+/* ── Section color utilities ──────────────────────────────────────────────── */
+.col-labs     { color: var(--accent); }
+.col-oss      { color: var(--blue); }
+.col-health   { color: var(--red); }
+.col-code     { color: var(--orange); }
+.col-sec      { color: var(--purple); }
+.col-creative { color: var(--teal); }
+.col-research { color: var(--text2); }
+
+.tag-labs     { background: var(--accent-dim);  color: var(--accent); }
+.tag-oss      { background: var(--blue-dim);    color: var(--blue); }
+.tag-health   { background: var(--red-dim);     color: var(--red); }
+.tag-code     { background: var(--orange-dim);  color: var(--orange); }
+.tag-sec      { background: var(--purple-dim);  color: var(--purple); }
+.tag-creative { background: var(--teal-dim);    color: var(--teal); }
+.tag-research { background: rgba(161,161,170,.12); color: var(--text2); }
+
+/* ── Pulse animation ──────────────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1;  transform: scale(1); }
+  50%       { opacity: .5; transform: scale(.8); }
+}
+.pulse-dot { animation: pulse-dot 2s infinite; }
